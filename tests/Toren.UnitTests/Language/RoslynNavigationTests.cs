@@ -27,7 +27,7 @@ public sealed class RoslynNavigationTests
     // ---- Find All References ----
 
     [Test]
-    public async Task FindReferences_ReturnsDeclarationAndEveryCall()
+    public async Task FindReferencesReturnsDeclarationAndEveryCall()
     {
         const string code = """
             class Greeter
@@ -44,7 +44,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindReferences_WorksWhenTheCaretIsRightAfterTheName()
+    public async Task FindReferencesWorksWhenTheCaretIsRightAfterTheName()
     {
         const string code = "class A { int Count; int Get() => Count; }";
 
@@ -54,7 +54,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindReferences_DoesNotMixUpSymbolsWithTheSameName()
+    public async Task FindReferencesDoesNotMixUpSymbolsWithTheSameName()
     {
         const string code = """
             class A { public void Run() { } }
@@ -70,7 +70,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindReferences_OnWhitespace_ReturnsNothing()
+    public async Task FindReferencesOnWhitespaceReturnsNothing()
     {
         const string code = "class A { }";
 
@@ -82,7 +82,7 @@ public sealed class RoslynNavigationTests
     // ---- Go to Implementation ----
 
     [Test]
-    public async Task FindImplementations_OfAnInterface_ReturnsImplementingTypes()
+    public async Task FindImplementationsOfAnInterfaceReturnsImplementingTypes()
     {
         const string code = """
             interface IShape { double Area(); }
@@ -97,7 +97,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindImplementations_OfAnInterfaceMember_ReturnsTheImplementingMembers()
+    public async Task FindImplementationsOfAnInterfaceMemberReturnsTheImplementingMembers()
     {
         const string code = """
             interface IShape { double Area(); }
@@ -112,7 +112,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindImplementations_OfAVirtualMethod_ReturnsOverrides()
+    public async Task FindImplementationsOfAVirtualMethodReturnsOverrides()
     {
         const string code = """
             class Base { public virtual void Run() { } }
@@ -127,7 +127,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindImplementations_OfABaseClass_ReturnsDerivedTypes()
+    public async Task FindImplementationsOfABaseClassReturnsDerivedTypes()
     {
         const string code = """
             class Animal { }
@@ -141,7 +141,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task FindImplementations_OfAPlainMethod_ReturnsNothing()
+    public async Task FindImplementationsOfAPlainMethodReturnsNothing()
     {
         const string code = "class A { void Run() { } }";
 
@@ -153,7 +153,7 @@ public sealed class RoslynNavigationTests
     // ---- Signature help ----
 
     [Test]
-    public async Task SignatureHelp_ListsOverloadsAndTheActiveParameter()
+    public async Task SignatureHelpListsOverloadsAndTheActiveParameter()
     {
         const string code = """
             class C
@@ -173,7 +173,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task SignatureHelp_RightAfterTheOpeningParenthesis_StartsAtTheFirstParameter()
+    public async Task SignatureHelpRightAfterTheOpeningParenthesisStartsAtTheFirstParameter()
     {
         const string code = "class C { void M(int a, int b) { } void Test() { M(); } }";
 
@@ -184,7 +184,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task SignatureHelp_ForAConstructor_ListsConstructors()
+    public async Task SignatureHelpForAConstructorListsConstructors()
     {
         const string code = """
             class P
@@ -203,7 +203,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task SignatureHelp_UsesTheInnermostCall()
+    public async Task SignatureHelpUsesTheInnermostCall()
     {
         const string code = """
             class C
@@ -222,7 +222,7 @@ public sealed class RoslynNavigationTests
     }
 
     [Test]
-    public async Task SignatureHelp_OutsideACall_ReturnsNull()
+    public async Task SignatureHelpOutsideACallReturnsNull()
     {
         const string code = "class C { void M(int a) { } void Test() { M(1); } }";
 

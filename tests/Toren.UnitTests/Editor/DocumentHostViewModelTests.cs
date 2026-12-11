@@ -40,7 +40,7 @@ public sealed class DocumentHostViewModelTests
     // ---- opening, preview ----
 
     [Test]
-    public async Task Open_ActivatesTheDocumentInThePrimaryEditor()
+    public async Task OpenActivatesTheDocumentInThePrimaryEditor()
     {
         var a = await OpenAsync("a.cs");
 
@@ -135,7 +135,7 @@ public sealed class DocumentHostViewModelTests
     // ---- split ----
 
     [Test]
-    public void SetSplit_WithoutDocumentsDoesNothing()
+    public void SetSplitWithoutDocumentsDoesNothing()
     {
         _host.SetSplit(EditorSplitOrientation.Vertical);
 
@@ -171,7 +171,7 @@ public sealed class DocumentHostViewModelTests
     }
 
     [Test]
-    public async Task CloseSplit_KeepsTheDocumentOfTheFocusedEditor()
+    public async Task CloseSplitKeepsTheDocumentOfTheFocusedEditor()
     {
         var a = await OpenAsync("a.cs");
         var b = await OpenAsync("b.cs");
@@ -189,7 +189,7 @@ public sealed class DocumentHostViewModelTests
     }
 
     [Test]
-    public async Task ClosingTheDocumentOfTheSecondEditor_ShowsANeighbourThere()
+    public async Task ClosingTheDocumentOfTheSecondEditorShowsANeighbourThere()
     {
         await OpenAsync("a.cs");
         await OpenAsync("b.cs");
@@ -206,7 +206,7 @@ public sealed class DocumentHostViewModelTests
     }
 
     [Test]
-    public async Task ClosingTheLastDocument_ClosesTheSplit()
+    public async Task ClosingTheLastDocumentClosesTheSplit()
     {
         var a = await OpenAsync("a.cs");
         _host.SetSplit(EditorSplitOrientation.Vertical);
@@ -221,7 +221,7 @@ public sealed class DocumentHostViewModelTests
     // ---- layout ----
 
     [Test]
-    public async Task ApplyLayout_RestoresPinsAndSplit()
+    public async Task ApplyLayoutRestoresPinsAndSplit()
     {
         await OpenAsync("a.cs");
         var b = await OpenAsync("b.cs");
@@ -239,7 +239,7 @@ public sealed class DocumentHostViewModelTests
     }
 
     [Test]
-    public async Task ApplyLayout_WithNoSplit_ClosesAnExistingSplit()
+    public async Task ApplyLayoutWithNoSplitClosesAnExistingSplit()
     {
         await OpenAsync("a.cs");
         _host.SetSplit(EditorSplitOrientation.Horizontal);
@@ -252,7 +252,7 @@ public sealed class DocumentHostViewModelTests
     // ---- breadcrumbs ----
 
     [Test]
-    public async Task ChangingTheWorkspaceRoot_UpdatesBreadcrumbsOfOpenDocuments()
+    public async Task ChangingTheWorkspaceRootUpdatesBreadcrumbsOfOpenDocuments()
     {
         var a = await OpenAsync("a.cs");
 
@@ -269,13 +269,13 @@ public sealed class OpenDocumentViewModelTests
         new(new TextDocumentContent(Path.Combine(Path.GetTempPath(), "toren-tests", "x.cs"), text, default!));
 
     [Test]
-    public void NewDocument_IsNotDirty()
+    public void NewDocumentIsNotDirty()
     {
         Assert.That(Create().IsDirty, Is.False);
     }
 
     [Test]
-    public void ChangingTheText_MarksItDirtyAndMarkSavedClearsIt()
+    public void ChangingTheTextMarksItDirtyAndMarkSavedClearsIt()
     {
         var document = Create();
 
@@ -287,7 +287,7 @@ public sealed class OpenDocumentViewModelTests
     }
 
     [Test]
-    public void EditsMadeInTheSharedTextDocument_AreVisibleThroughText()
+    public void EditsMadeInTheSharedTextDocumentAreVisibleThroughText()
     {
         var document = Create("abc");
 
@@ -298,7 +298,7 @@ public sealed class OpenDocumentViewModelTests
     }
 
     [Test]
-    public async Task Text_CanBeReadFromABackgroundThread()
+    public async Task TextCanBeReadFromABackgroundThread()
     {
         // Regression: TextDocument.Text throws "Call from invalid thread" off the UI thread.
         var document = Create("abc");
