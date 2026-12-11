@@ -10,6 +10,11 @@ public sealed class RoslynNavigationTests
     private const string FilePath = "/work/Sample.cs";
 
     private static readonly string[] CoreLibrary = [typeof(object).Assembly.Location];
+    private static readonly int[] DeclarationAndTwoCallLines = [3, 4, 4];
+    private static readonly int[] DeclarationAndCallOnALines = [1, 3];
+    private static readonly string[] ShapeImplementers = ["Circle", "Square"];
+    private static readonly int[] ImplementationLines = [2, 3];
+    private static readonly string[] AnimalDescendants = ["Dog", "Puppy"];
 
     private readonly RoslynCSharpNavigationService _navigation = new();
     private readonly RoslynCSharpSignatureHelpService _signatureHelp = new();
@@ -39,7 +44,7 @@ public sealed class RoslynNavigationTests
 
         var references = await _navigation.FindReferencesAsync(Context(code), Offset(code, "Hello"));
 
-        Assert.That(references.Select(reference => reference.Location.Line), Is.EqualTo(new[] { 3, 4, 4 }));
+        Assert.That(references.Select(reference => reference.Location.Line), Is.EqualTo(DeclarationAndTwoCallLines));
         Assert.That(references.All(reference => reference.Location.FilePath == FilePath), Is.True);
     }
 
@@ -66,7 +71,7 @@ public sealed class RoslynNavigationTests
 
         // The declaration in A and the call on "a" only.
         Assert.That(references, Has.Count.EqualTo(2));
-        Assert.That(references.Select(reference => reference.Location.Line), Is.EqualTo(new[] { 1, 3 }));
+        Assert.That(references.Select(reference => reference.Location.Line), Is.EqualTo(DeclarationAndCallOnALines));
     }
 
     [Test]
@@ -93,7 +98,7 @@ public sealed class RoslynNavigationTests
 
         var implementations = await _navigation.FindImplementationsAsync(Context(code), Offset(code, "IShape"));
 
-        Assert.That(implementations.Select(symbol => symbol.Name), Is.EquivalentTo(new[] { "Circle", "Square" }));
+        Assert.That(implementations.Select(symbol => symbol.Name), Is.EquivalentTo(ShapeImplementers));
     }
 
     [Test]
@@ -107,8 +112,8 @@ public sealed class RoslynNavigationTests
 
         var implementations = await _navigation.FindImplementationsAsync(Context(code), Offset(code, "Area"));
 
-        Assert.That(implementations.Select(symbol => symbol.ContainerName), Is.EquivalentTo(new[] { "Circle", "Square" }));
-        Assert.That(implementations.Select(symbol => symbol.Location.Line), Is.EqualTo(new[] { 2, 3 }));
+        Assert.That(implementations.Select(symbol => symbol.ContainerName), Is.EquivalentTo(ShapeImplementers));
+        Assert.That(implementations.Select(symbol => symbol.Location.Line), Is.EqualTo(ImplementationLines));
     }
 
     [Test]
@@ -137,7 +142,7 @@ public sealed class RoslynNavigationTests
 
         var implementations = await _navigation.FindImplementationsAsync(Context(code), Offset(code, "Animal"));
 
-        Assert.That(implementations.Select(symbol => symbol.Name), Is.EquivalentTo(new[] { "Dog", "Puppy" }));
+        Assert.That(implementations.Select(symbol => symbol.Name), Is.EquivalentTo(AnimalDescendants));
     }
 
     [Test]

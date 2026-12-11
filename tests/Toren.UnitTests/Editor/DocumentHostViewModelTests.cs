@@ -23,6 +23,13 @@ public sealed class DocumentHostViewModelTests
 {
     private DocumentHostViewModel _host = null!;
 
+    private static readonly string[] PreviewReplacedTitles = ["b.cs"];
+    private static readonly string[] PreviewKeptTitles = ["a.cs", "b.cs"];
+    private static readonly string[] PinnedCTitles = ["c.cs", "a.cs", "b.cs"];
+    private static readonly string[] PinnedCAndBTitles = ["c.cs", "b.cs", "a.cs"];
+    private static readonly string[] UnpinnedCTitles = ["b.cs", "c.cs", "a.cs"];
+    private static readonly string[] WorkspaceRootBreadcrumbs = ["toren-tests", "docs", "a.cs"];
+
     [SetUp]
     public void SetUp() => _host = new DocumentHostViewModel(new FakeTextDocumentStore());
 
@@ -64,7 +71,7 @@ public sealed class DocumentHostViewModelTests
         await OpenAsync("a.cs", preview: true);
         await OpenAsync("b.cs", preview: true);
 
-        Assert.That(Titles, Is.EqualTo(new[] { "b.cs" }));
+        Assert.That(Titles, Is.EqualTo(PreviewReplacedTitles));
         Assert.That(_host.OpenDocuments[0].IsPreview, Is.True);
         Assert.That(_host.PrimaryDocument!.Title, Is.EqualTo("b.cs"));
     }
@@ -76,7 +83,7 @@ public sealed class DocumentHostViewModelTests
         await OpenAsync("a.cs");
         await OpenAsync("b.cs", preview: true);
 
-        Assert.That(Titles, Is.EqualTo(new[] { "a.cs", "b.cs" }));
+        Assert.That(Titles, Is.EqualTo(PreviewKeptTitles));
         Assert.That(_host.OpenDocuments[0].IsPreview, Is.False);
     }
 
@@ -101,13 +108,13 @@ public sealed class DocumentHostViewModelTests
         var c = await OpenAsync("c.cs");
 
         _host.SetPinned(c, true);
-        Assert.That(Titles, Is.EqualTo(new[] { "c.cs", "a.cs", "b.cs" }));
+        Assert.That(Titles, Is.EqualTo(PinnedCTitles));
 
         _host.SetPinned(_host.OpenDocuments[2], true); // b.cs
-        Assert.That(Titles, Is.EqualTo(new[] { "c.cs", "b.cs", "a.cs" }));
+        Assert.That(Titles, Is.EqualTo(PinnedCAndBTitles));
 
         _host.SetPinned(c, false);
-        Assert.That(Titles, Is.EqualTo(new[] { "b.cs", "c.cs", "a.cs" }));
+        Assert.That(Titles, Is.EqualTo(UnpinnedCTitles));
     }
 
     [Test]
@@ -258,7 +265,7 @@ public sealed class DocumentHostViewModelTests
 
         _host.WorkspaceRoot = Path.Combine(Path.GetTempPath(), "toren-tests");
 
-        Assert.That(a.Breadcrumbs.Select(segment => segment.Name), Is.EqualTo(new[] { "toren-tests", "docs", "a.cs" }));
+        Assert.That(a.Breadcrumbs.Select(segment => segment.Name), Is.EqualTo(WorkspaceRootBreadcrumbs));
     }
 }
 
